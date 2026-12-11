@@ -7,15 +7,15 @@
   All rights reserved.
   Canada.
 */
-
+//防止重复包含头文件
 #ifndef _WEBUI_H
 #define _WEBUI_H
-
+//给c++编译器看的。如下代码是c的。防止c++程序包含此文件后错误编译。需要与最后的定义成对出现。
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#define WEBUI_VERSION "2.5.0-beta.4"
+#define WEBUI_VERSION "2.5.0-beta.4"//定义版本号
 
 // Max windows, servers and threads
 #define WEBUI_MAX_IDS UINT16_MAX  // 65535
@@ -23,7 +23,7 @@ extern "C" {
 // Max allowed argument's index
 #define WEBUI_MAX_ARG (16)
 
-// Dynamic Library Exports
+// Dynamic Library Exports导出库和导入库，不同的编译器需要不同的符号修饰
 #if defined(_WIN32) && (defined(_MSC_VER) || defined(__TINYC__))
     #ifndef WEBUI_EXPORT
         #define WEBUI_EXPORT __declspec(dllexport)
